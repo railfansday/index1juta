@@ -1,4 +1,4 @@
-name: Auto Build & Deploy Portal (GitHub Pages)
+name: Auto Build & Deploy Portal
 
 on:
   schedule:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-push:
+  build-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 350
 
@@ -27,12 +27,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install feedparser requests beautifulsoup4
+          pip install feedparser requests beautifulsoup4 google-auth
 
       - name: Run Scraper & Static Portal Builder
         env:
@@ -44,12 +43,13 @@ jobs:
           MIN_PARAGRAPHS: "2"
           NOINDEX_MIN_WORDS: "150"
           MAX_DB_ARTICLES: "25000"
-          # Opsional: isi di Settings -> Secrets and variables -> Actions
           SITE_URL: ${{ vars.SITE_URL }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
           CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
         run: |
-          python import.py
+          python import_6.py
 
       - name: Commit & Push Generated Files
         run: |
