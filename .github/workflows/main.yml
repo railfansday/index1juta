@@ -49,7 +49,7 @@ jobs:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
         run: |
-          python import_6.py
+          python import.py
 
       - name: Commit & Push Generated Files
         run: |
